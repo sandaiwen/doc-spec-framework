@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "skills": {
+    "api-design": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/api-design/SKILL.md",
+      "computedHash": "42f1b2026b86d89f0317cb79b21d17fc88eff314793e911eebddde1aa8cddb10",
+      "installMode": "copy"
+    },
+    "clarify": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/clarify/SKILL.md",
+      "computedHash": "d521fad76a54d1ab514d73f53107b82ed22ab97e0675d469ae4857f2340445b7",
+      "installMode": "copy"
+    },
+    "decision-records": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/decision-records/SKILL.md",
+      "computedHash": "a5b6b554e1d378ce276c6ee19a765d80150f7d5fbd05c20f588680a3a30aab35",
+      "installMode": "copy"
+    },
+    "design": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/design/SKILL.md",
+      "computedHash": "da797b8cbcabeaf2f8af64bbb55f76b5c715382b69cdd73f8b3fe5da35d30a63",
+      "installMode": "copy"
+    },
+    "error-handling": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/error-handling/SKILL.md",
+      "computedHash": "4ce9d403c3fe89bcd8c9afee676390bf02c61713196bd09949d86e73dd2159c5",
+      "installMode": "copy"
+    },
+    "plan": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/plan/SKILL.md",
+      "computedHash": "417df5dc3c31e73df6959d4e8f1aa3ee22e6ff23bb63885b0667a077a8a74300",
+      "installMode": "copy"
+    },
+    "specify": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/specify/SKILL.md",
+      "computedHash": "a3783c8bc787c4fb3125d7dda8cd7ee29567cdcf7a2f5776fa5c2c2f07178423",
+      "installMode": "copy"
+    },
+    "tasks": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/tasks/SKILL.md",
+      "computedHash": "c935f7ce51ddab0f7c0e7ef99f2b4d4af012ddcd03e7249e3b856c4e96060824",
+      "installMode": "copy"
+    },
+    "ux": {
+      "source": "ericrisco/rsc-harness",
+      "sourceType": "github",
+      "skillPath": "skills/ux/SKILL.md",
+      "computedHash": "10edc0881032aea719898b76bba4b4d3f20d1ef68cad31159515a70ca3c19660",
+      "installMode": "copy"
+    }
+  }
+}
