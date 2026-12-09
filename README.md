@@ -32,8 +32,8 @@ if ($PROJ -like "*<*") { throw "把 <项目仓库路径> 换成真实路径" }
 New-Item -ItemType Directory -Force $PROJ | Out-Null
 Copy-Item "AGENTS.md","skills-lock.json",".gitignore" $PROJ
 Copy-Item "spec",".agents" $PROJ -Recurse
-Copy-Item "spec\templates\00-项目概览.md" "$PROJ\00-项目概览.md"
-Copy-Item "spec\templates\90-决策记录.md" "$PROJ\90-决策记录.md"
+Copy-Item "spec\templates\00-overview.md" "$PROJ\00-overview.md"
+Copy-Item "spec\templates\90-decisions.md" "$PROJ\90-decisions.md"
 ```
 
 ```bash
@@ -43,12 +43,12 @@ PROJ="<项目仓库路径>"                            # ← 唯一要改的一�
 case "$PROJ" in *"<"*) echo "把 <项目仓库路径> 换成真实路径"; exit 1;; esac
 mkdir -p "$PROJ" && cp AGENTS.md skills-lock.json .gitignore "$PROJ/" \
   && cp -r spec .agents "$PROJ/" \
-  && cp spec/templates/00-项目概览.md spec/templates/90-决策记录.md "$PROJ/"
+  && cp spec/templates/00-overview.md spec/templates/90-decisions.md "$PROJ/"
 ```
 
-- **核对点**：目标目录应有 `AGENTS.md`、`skills-lock.json`、`.gitignore`、`spec/`、`.agents/`、`00-项目概览.md`、`90-决策记录.md`（7 项）。多一个 `scripts/` 说明你抄了旧文档，删掉。
+- **核对点**：目标目录应有 `AGENTS.md`、`skills-lock.json`、`.gitignore`、`spec/`、`.agents/`、`00-overview.md`、`90-decisions.md`（7 项）。多一个 `scripts/` 说明你抄了旧文档，删掉。
 - `cp -r` 是**合并覆盖**，不是替换：目标目录里已有骨架项时，会盖掉你在项目里的本地改动。覆盖前先整份备份（`cp -r "$PROJ/spec" "$PROJ/../_spec-backup-$(date +%Y%m%d%H%M)"`）。
-- **下一步必须先填项目短码**：`00-项目概览.md` §1 的「项目短码」（3~8 位大写字母或数字），并把两份文档 front-matter 里的 `<项目>` 换掉。**两份文档的短码与概览 §1 不一致，所有下游编号都是错的**（详见 `spec/naming/naming-guide.md` §3.1）。
+- **下一步必须先填项目短码**：`00-overview.md` §1 的「项目短码」（3~8 位大写字母或数字），并把两份文档 front-matter 里的 `<项目>` 换掉。**两份文档的短码与概览 §1 不一致，所有下游编号都是错的**（详见 `spec/naming/naming-guide.md` §3.1）。
 
 > `raw/`、`examples/` **不复制**：前者是外部原件，后者是只读样例，都与单个项目无关。
 
@@ -64,13 +64,13 @@ mkdir -p "$PROJ" && cp AGENTS.md skills-lock.json .gitignore "$PROJ/" \
 
 | 触发条件 | 动作 |
 | --- | --- |
-| 开始收集需求材料 | `cp -r spec/templates/05-输入资料 "$PROJ/"`，`10-资料摘要.md` 改成实际主题（一份来源一份） |
-| 确认要写需求 | `cp -r spec/templates/10-需求分析 "$PROJ/"`，再把 `10-功能域.md` 改成实际域名（一个域一份） |
-| 需求 `approved` | `cp -r spec/templates/20-概要设计 "$PROJ/"` |
-| 需求 `approved`（可与上一步并行） | `cp -r spec/templates/25-原型设计 "$PROJ/"`；工具目录（`pen/`、`jsdesign/`…）**等第一份原稿落地才建** |
-| 需求 `approved` 且有取舍 | `cp spec/templates/60-分期与优先级.md "$PROJ/"` |
-| 概要 `approved` | 建 `30-详细设计/`，一模块一份，模板 `30-详细设计书.md` |
-| 详设写到能开工 | 建 `40-任务/`，一任务一份，模板 `40-任务卡.md`；`topic` 与 `risk` 必须填（执行方据此定目录与审核入口） |
+| 开始收集需求材料 | `cp -r spec/templates/05-inputs "$PROJ/"`，`10-digest.md` 改成实际主题（一份来源一份） |
+| 确认要写需求 | `cp -r spec/templates/10-requirements "$PROJ/"`，再把 `10-domain.md` 改成实际域名（一个域一份） |
+| 需求 `approved` | `cp -r spec/templates/20-outline-design "$PROJ/"` |
+| 需求 `approved`（可与上一步并行） | `cp -r spec/templates/25-prototypes "$PROJ/"`；工具目录（`pen/`、`jsdesign/`…）**等第一份原稿落地才建** |
+| 需求 `approved` 且有取舍 | `cp spec/templates/60-phasing.md "$PROJ/"` |
+| 概要 `approved` | 建 `30-detailed-design/`，一模块一份，模板 `30-detailed-design.md` |
+| 详设写到能开工 | 建 `40-tasks/`，一任务一份，模板 `40-task.md`；`topic` 与 `risk` 必须填（执行方据此定目录与审核入口） |
 
 > 不要一次把所有目录建齐。空目录等于假进度，规则明令禁止（`spec/structure/layout-guide.md` §2）。
 >
@@ -103,13 +103,13 @@ cp -r spec .agents "$PROJ/"
 
 **只覆盖这五项，`NN-` 产物一个字都不动。** 覆盖完在基线仓库根执行 `diff -r "$BK/spec" "spec"`，看基线到底改了什么，决定要不要重写受影响的文档。
 
-覆盖完在 `90-决策记录.md` **追加**一行（**不要改 ADR-001，决策记录只许追加**）：
+覆盖完在 `90-decisions.md` **追加**一行（**不要改 ADR-001，决策记录只许追加**）：
 
 | 编号 | 日期 | 类型 | 内容（决定了什么） | 理由 |
 | --- | --- | --- | --- | --- |
 | ADR-00N | `<今天>` | 变更 | 基线 `spec` 由 `vN` 升到 `vM` | 依赖了新规则 XXX；影响：`REQ-…-010` 的验收口径要重写 |
 
-> **项目名、干系人、项目特有的约定一律不写进 `AGENTS.md`**——写进 `00-项目概览.md`。这样 `AGENTS.md` 才能被无脑覆盖。
+> **项目名、干系人、项目特有的约定一律不写进 `AGENTS.md`**——写进 `00-overview.md`。这样 `AGENTS.md` 才能被无脑覆盖。
 
 ---
 
@@ -144,7 +144,7 @@ doc-spec-framework/
 
 | 项 | 状态 |
 | --- | --- |
-| `spec/` | 已就绪，版本 `17.0.0`（变更见 `spec/CHANGELOG.md`） |
+| `spec/` | 已就绪，版本 `18.0.0`（变更见 `spec/CHANGELOG.md`） |
 | `.agents/skills/` | 9 个方法技能（需求 2 / 概设 2 / 原型 2 / 详设 1 / 任务 1 / 决策 1），纳管规则见 `spec/tooling/skill-governance-guide.md` |
 | `spec/templates/` | 11 份模板（5 个是目录），可复制；`examples/minimal-project/` 有已填好的对照 |
 | 脚本 / 门禁 | **没有，且不计划有**（原 `scripts/` 已移出，见本文件 §1 末段） |

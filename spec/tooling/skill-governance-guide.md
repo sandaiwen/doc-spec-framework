@@ -1,6 +1,6 @@
 ---
-version: 4.0.0
-last_updated: 2026-11-16
+version: 5.0.0
+last_updated: 2026-12-09
 ---
 
 # 方法技能（Skill Governance Guide）
@@ -41,17 +41,17 @@ last_updated: 2026-11-16
 
 | 技能 | 补的是哪一环 | 对应本框架产物 |
 | --- | --- | --- |
-| `specify` | 意向 → WHAT/WHY：先复述再给最强反对意见、只问"换答案会改变契约"的问题、非目标先写、验收标准用 Given/When/Then | `10-需求分析/` |
-| `clarify` | 定稿前查漏：逐条过缺口清单，一次只问一个、先给自己的建议；只问会改变产物的，其余记为假设 | `10-需求分析/` |
-| `plan` | 规格 → 技术蓝图：架构、契约、数据流、测试策略、顺序与风险；只到结构层，不写框架语法 | `20-概要设计/` |
-| `api-design` | 接口契约：资源与 URL、REST vs GraphQL、版本策略、单一错误信封（RFC 9457）、分页、幂等 | `20-概要设计/` 接口分册 |
-| `ux` | 流程先于界面、每屏五问（我在哪/这是什么/能做什么/刚发生了什么/下一步）、**每个状态都要设计**（空、加载、错、离线、无权限、数据过多） | `25-原型设计/` |
-| `design` | 视觉方向：从一个具体主题里取出方向、用真实图片、在浏览器里验证而不是嘴上描述 | `25-原型设计/` 视觉段 |
-| `error-handling` | 异常设计：错误分类、重试/退避/超时、熔断、用户可见消息与运维日志分开 | `30-详细设计/` 异常章 |
-| `tasks` | 把方案切成有序任务：每条带"覆盖哪条验收判据"、风险档、依赖、可并行标记 | `40-任务/` |
-| `decision-records` | ADR：促成决策的上下文、权衡过的候选、决定、正反后果；被推翻只追加不改旧行 | `90-决策记录.md` |
+| `specify` | 意向 → WHAT/WHY：先复述再给最强反对意见、只问"换答案会改变契约"的问题、非目标先写、验收标准用 Given/When/Then | `10-requirements/` |
+| `clarify` | 定稿前查漏：逐条过缺口清单，一次只问一个、先给自己的建议；只问会改变产物的，其余记为假设 | `10-requirements/` |
+| `plan` | 规格 → 技术蓝图：架构、契约、数据流、测试策略、顺序与风险；只到结构层，不写框架语法 | `20-outline-design/` |
+| `api-design` | 接口契约：资源与 URL、REST vs GraphQL、版本策略、单一错误信封（RFC 9457）、分页、幂等 | `20-outline-design/` 接口分册 |
+| `ux` | 流程先于界面、每屏五问（我在哪/这是什么/能做什么/刚发生了什么/下一步）、**每个状态都要设计**（空、加载、错、离线、无权限、数据过多） | `25-prototypes/` |
+| `design` | 视觉方向：从一个具体主题里取出方向、用真实图片、在浏览器里验证而不是嘴上描述 | `25-prototypes/` 视觉段 |
+| `error-handling` | 异常设计：错误分类、重试/退避/超时、熔断、用户可见消息与运维日志分开 | `30-detailed-design/` 异常章 |
+| `tasks` | 把方案切成有序任务：每条带"覆盖哪条验收判据"、风险档、依赖、可并行标记 | `40-tasks/` |
+| `decision-records` | ADR：促成决策的上下文、权衡过的候选、决定、正反后果；被推翻只追加不改旧行 | `90-decisions.md` |
 
-**已知缺口**：没有对口的公开技能覆盖 `05-输入资料`、`60-分期与优先级`，以及"详细设计"除异常外的模块级契约/事务/边界部分。这三处只靠 `workflow/` 的判据 + `templates/` 的骨架，不要为了凑齐而硬装一个无关技能。
+**已知缺口**：没有对口的公开技能覆盖 `05-inputs`、`60-phasing`，以及"详细设计"除异常外的模块级契约/事务/边界部分。这三处只靠 `workflow/` 的判据 + `templates/` 的骨架，不要为了凑齐而硬装一个无关技能。
 
 ---
 
@@ -90,10 +90,10 @@ npx skills remove -s analyze -a amp -y
 
 | 技能里写的 | 本框架里按这个来 |
 | --- | --- |
-| `02-DOCS/wiki/sdd/specs/<slug>.md` | `10-需求分析/`（分册规则见 `workflow/10-requirement-guide.md`） |
-| `02-DOCS/wiki/sdd/plans/<slug>.md` | `20-概要设计/` |
-| `02-DOCS/wiki/decisions/`、`docs/adr/` | `90-决策记录.md`（ADR-xxx，一文件一份） |
-| `02-DOCS/wiki/brand/`、`DESIGN.md` | `25-原型设计/00-原型总览.md` 的视觉段 |
+| `02-DOCS/wiki/sdd/specs/<slug>.md` | `10-requirements/`（分册规则见 `workflow/10-requirement-guide.md`） |
+| `02-DOCS/wiki/sdd/plans/<slug>.md` | `20-outline-design/` |
+| `02-DOCS/wiki/decisions/`、`docs/adr/` | `90-decisions.md`（ADR-xxx，一文件一份） |
+| `02-DOCS/wiki/brand/`、`DESIGN.md` | `25-prototypes/00-overview.md` 的视觉段 |
 | `02-DOCS/wiki/sdd/progress/<slug>.md` | **不入库**（执行态记录，判据见 `workflow/README.md` §0.1） |
 | `constitution.md` | `spec/` 本身——不要再造一份项目"章程" |
 | `npx @ericrisco/rsc spec gate`、`rsc risk`、`rsc review ledger` | **不执行**；对应要求回到 `spec/` 各文件的准出表与检查清单 |
