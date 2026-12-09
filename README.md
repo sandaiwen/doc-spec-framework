@@ -122,12 +122,12 @@ doc-spec-framework/
 ├── .gitignore           忽略 raw/ 外部原件与编辑器噪音
 ├── spec/                规则，入口 spec/README.md
 │   ├── CHANGELOG.md     规则集自己的变更账（每次改 spec 加一行）
-│   ├── workflow/        工作流索引 + 八条流（05 输入 / 10 需求 / 20 概设 / 25 原型 / 30 详设 / 40 任务 / 60 分期 / 90 决策），一流一文件
+│   ├── workflow/        工作流索引 + 九条流（05 输入 / 10 需求 / 20 概设 / 25 原型 / 30 详设 / 35 能力契约 / 40 任务 / 60 分期 / 90 决策），一流一文件
 │   ├── structure/       东西放哪（本文件 §1 的展开）
 │   ├── naming/          命名、编号、front-matter、优先级取值
 │   ├── versioning/      版本迭代、评审冻结、旧版去哪
 │   ├── tooling/         技能纳管（方法技能与本框架规则的分工）
-│   └── templates/       10 份模板（5 个是目录），复制出去再填
+│   └── templates/       11 份模板（5 个是目录），复制出去再填
 ├── .agents/skills/      方法技能包（9 个），原样不动
 ├── skills-lock.json     技能来源与哈希，唯一权威清单
 ├── examples/            填好的最小样例项目，只读，不复制到项目仓库
@@ -144,8 +144,8 @@ doc-spec-framework/
 
 | 项 | 状态 |
 | --- | --- |
-| `spec/` | 已就绪，版本 `15.0.0`（变更见 `spec/CHANGELOG.md`） |
+| `spec/` | 已就绪，版本 `17.0.0`（变更见 `spec/CHANGELOG.md`） |
 | `.agents/skills/` | 9 个方法技能（需求 2 / 概设 2 / 原型 2 / 详设 1 / 任务 1 / 决策 1），纳管规则见 `spec/tooling/skill-governance-guide.md` |
-| `spec/templates/` | 10 份模板（5 个是目录），可复制；`examples/minimal-project/` 有已填好的对照 |
+| `spec/templates/` | 11 份模板（5 个是目录），可复制；`examples/minimal-project/` 有已填好的对照 |
 | 脚本 / 门禁 | **没有，且不计划有**（原 `scripts/` 已移出，见本文件 §1 末段） |
 | 项目仓库 | 尚无。本仓库不需要有 |
