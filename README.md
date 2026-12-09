@@ -116,7 +116,7 @@ cp -r spec .agents "$PROJ/"
 ## 4. 本仓库内部
 
 ```text
-项目文档框架/
+doc-spec-framework/
 ├── README.md            本文件
 ├── AGENTS.md            工作约定（人与 AI 共用的入口）
 ├── .gitignore           忽略 raw/ 外部原件与编辑器噪音

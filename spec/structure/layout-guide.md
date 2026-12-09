@@ -1,6 +1,6 @@
 ---
-version: 13.0.0
-last_updated: 2026-11-17
+version: 13.0.1
+last_updated: 2026-12-09
 ---
 
 # 目录组织（Layout Guide）
@@ -37,7 +37,7 @@ last_updated: 2026-11-17
 ## 1. 基线仓库的形态
 
 ```text
-项目文档框架/                   ← 基线仓库（只有一个）
+doc-spec-framework/             ← 基线仓库（只有一个）
 ├── README.md                  本仓库是什么、怎么生成一个项目仓库、spec 怎么升级
 ├── AGENTS.md                  工作约定（复制到每个项目仓库）
 ├── spec/                      规则与模板（复制）

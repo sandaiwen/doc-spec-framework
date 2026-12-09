@@ -1,6 +1,6 @@
 ---
-version: 16.0.0
-last_updated: 2026-11-17
+version: 16.0.1
+last_updated: 2026-12-09
 ---
 
 # spec —— 文档规范

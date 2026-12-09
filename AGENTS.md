@@ -88,7 +88,7 @@ MUST NOT 声称"已按规则检查过"而不指出对照了哪一条：本框架
 ### 2.1 基线仓库（本仓库）
 
 ```text
-项目文档框架/
+doc-spec-framework/
 ├── README.md                      # 本仓库是什么、怎么生成项目仓库、spec 怎么升级
 ├── AGENTS.md                      # 本文件，工作约定（人与 AI 共用这一份）
 ├── .gitignore                     # 忽略 raw/ 外部原件与编辑器噪音
